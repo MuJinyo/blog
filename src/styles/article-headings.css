@@ -1,12 +1,4 @@
 /* Body headings only: preserve page titles, original h1–h6 semantics and IDs. */
-:root {
-  --heading-ink: oklch(0.46 0.125 305);
-  --heading-accent: oklch(0.63 0.17 305);
-}
-:root[data-theme='dark'] {
-  --heading-ink: oklch(0.8 0.095 305);
-  --heading-accent: oklch(0.73 0.14 305);
-}
 .article-main > .prose :is(h1, h2, h3, h4, h5, h6) {
   position: relative;
   max-width: 100%;
@@ -28,7 +20,7 @@
   font-size: clamp(24px, 2.2vw, 27px);
   margin-block: 52px 24px;
   padding-inline-start: 26px;
-  color: var(--heading-ink);
+  color: var(--inline-ink);
 }
 .article-main > .prose h2::before {
   content: '';
@@ -38,7 +30,7 @@
   width: 11px;
   height: 25px;
   border-radius: 3px 3px 0 0;
-  background: var(--heading-accent);
+  background: var(--accent);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
   pointer-events: none;
 }
@@ -54,8 +46,8 @@
   top: 0.35em;
   width: 7px;
   height: 0.85em;
-  border-inline-start: 2px solid var(--heading-accent);
-  border-block: 2px solid var(--heading-accent);
+  border-inline-start: 2px solid var(--accent);
+  border-block: 2px solid var(--accent);
   border-radius: 4px 0 0 4px;
   pointer-events: none;
 }

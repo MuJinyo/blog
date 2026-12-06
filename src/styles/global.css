@@ -28,13 +28,6 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg: oklch(1 0 0);
-    --ink: oklch(0.25 0.012 354);
-    --muted: oklch(0.47 0.014 354);
-    --accent: oklch(0.52 0.115 55);
-    --accent-soft: oklch(0.965 0.021 65);
-    --line: oklch(0.9 0.006 354);
-    --surface: oklch(0.975 0.003 354);
     --font-reading:
       'LXGW WenKai Page', 'LXGW WenKai', 'Kaiti SC', STKaiti, KaiTi, serif;
     --mono: Menlo, Consolas, monospace;
@@ -50,8 +43,8 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
   }
   a {
     text-decoration: none;
@@ -124,8 +117,8 @@
     left: 12px;
     z-index: 10;
     padding: 8px 16px;
-    background: var(--ink);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
     transform: translateY(-160%);
   }
   .skip-link:focus {

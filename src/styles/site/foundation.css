@@ -9,29 +9,40 @@
 }
 
 :root {
-  --bg: hsl(0deg 0% 100%);
-  --surface: hsl(202deg 35% 97%);
-  --ink: hsl(222deg 22% 5%);
-  --muted: hsl(210deg 9% 43%);
-  --line: hsl(202deg 24% 84%);
-  --accent: hsl(202deg 60% 32%);
-  --accent-soft: hsl(202deg 68% 92%);
+  --bg: #faf9ff;
+  --surface: #f5f4fc;
+  --ink: #212039;
+  --muted: #625f78;
+  --line: #dbd8ec;
+  --accent: #5a43d3;
+  --accent-soft: #eae5fd;
   --accent-ink: white;
+  --mist-ink: #3a5080;
+  --mist-soft: #e5ebfa;
+  --rose-ink: #8a4074;
+  --rose-soft: #f6e9f5;
+  --pop-contrast: white;
+  --canopy-tint: #b1b8e4;
   --reading: var(--bg);
-  --inline-ink: hsl(202deg 45% 27%);
+  --inline-ink: #403287;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: hsl(210deg 15% 6%);
-  --surface: hsl(210deg 16% 14%);
-  --ink: hsl(210deg 10% 90%);
-  --muted: hsl(210deg 12% 68%);
-  --line: hsl(202deg 20% 25%);
-  --accent: hsl(202deg 65% 74%);
-  --accent-soft: hsl(202deg 30% 18%);
-  --accent-ink: hsl(202deg 45% 15%);
-  --reading: var(--bg);
-  --inline-ink: hsl(202deg 60% 83%);
+  --bg: #151427;
+  --surface: #201f36;
+  --ink: #eceaf8;
+  --muted: #b7b3cf;
+  --line: #3d3a57;
+  --accent: #c3b4ff;
+  --accent-soft: #332956;
+  --accent-ink: #22174a;
+  --mist-ink: #b4c7fb;
+  --mist-soft: #252e4b;
+  --rose-ink: #e5a7d6;
+  --rose-soft: #3a2741;
+  --pop-contrast: var(--bg);
+  --canopy-tint: #7a82c2;
+  --inline-ink: #d5c8ff;
 }
 :root {
   --layout-width: 1080px;
@@ -41,21 +52,6 @@
   --article-width: calc(var(--reading-width) + 2 * var(--article-inset));
   --page-gutter: 32px;
   --preview-inset: 36px;
-}
-/* Small warm accents echo the original hand-drawn heart and donation badge. */
-:root {
-  --rose-ink: oklch(0.49 0.17 8);
-  --rose-soft: oklch(0.96 0.025 8);
-  --honey-ink: oklch(0.46 0.102 65);
-  --honey-soft: oklch(0.965 0.038 85);
-  --pop-contrast: white;
-}
-:root[data-theme='dark'] {
-  --rose-ink: oklch(0.8 0.11 8);
-  --rose-soft: oklch(0.24 0.035 8);
-  --honey-ink: oklch(0.83 0.119 82);
-  --honey-soft: oklch(0.245 0.033 70);
-  --pop-contrast: oklch(0.19 0.012 8);
 }
 body {
   background: var(--bg);
@@ -75,7 +71,14 @@ body {
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: url('/design/canopy.webp') center top / cover no-repeat;
+  background:
+    radial-gradient(
+      ellipse 28rem 9rem at 50% 58%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 25%,
+      transparent
+    ),
+    var(--canopy-tint) url('/design/canopy.webp') center top / cover no-repeat;
+  background-blend-mode: normal, luminosity;
   opacity: 0.65;
   mask-image: linear-gradient(#000 15%, transparent 100%);
 }
@@ -85,17 +88,15 @@ body {
   min-height: 354px;
 }
 .scenic-header .canopy {
-  opacity: 1;
+  opacity: 0.8;
   background-size: cover;
   mask-image: linear-gradient(#000 20%, #0009 58%, transparent 100%);
 }
 [data-theme='dark'] .canopy {
   opacity: 0.24;
-  filter: saturate(0.8);
 }
 [data-theme='dark'] .scenic-header .canopy {
   opacity: 0.46;
-  filter: saturate(0.7);
   mix-blend-mode: screen;
   mask-image: linear-gradient(#000 0%, transparent 90%);
 }
@@ -104,7 +105,7 @@ body {
 }
 .site-name {
   display: inline-block;
-  background: oklch(0.23 0.009 55);
+  background: #302750;
   color: white;
   padding: 4px 28px;
   font-family: var(--font-reading);
