@@ -60,5 +60,5 @@
   "rewrites": [
     { "source": "/rimi-api/:path*", "destination": "/api/rimi?route=:path*" }
   ],
-  "regions": ["sin1"]
+  "regions": ["hnd1"]
 }
