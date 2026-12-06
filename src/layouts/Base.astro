@@ -64,7 +64,7 @@ const structuredData = pageStructuredData({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#faf9ff" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="google-site-verification"
       content={legacyPublic.googleVerification}
@@ -144,10 +144,7 @@ const structuredData = pageStructuredData({
       try {
         const saved = localStorage.getItem('blog-theme');
         document.documentElement.dataset.theme =
-          saved ||
-          (matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light');
+          saved === 'dark' ? 'dark' : 'light';
       } catch {}
     </script>
   </head>

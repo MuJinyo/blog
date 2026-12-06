@@ -53,7 +53,7 @@ html {
 ) {
   .site-topbar {
     background: transparent;
-    --glass-tint: color-mix(in oklch, var(--surface) 70%, transparent);
+    --glass-tint: color-mix(in oklch, var(--reading) 38%, transparent);
     --glass-edge: #fffffff0;
     --glass-rim: #ffffff66;
     --glass-sheen: #ffffff66;
@@ -80,7 +80,7 @@ html {
     background: color-mix(in oklch, var(--reading) 96%, transparent);
   }
   [data-theme='dark'] .site-topbar {
-    --glass-tint: color-mix(in oklch, var(--surface) 78%, transparent);
+    --glass-tint: color-mix(in oklch, var(--reading) 44%, transparent);
     --glass-edge: #ffffff66;
     --glass-rim: #ffffff26;
     --glass-sheen: #ffffff1a;
@@ -247,23 +247,29 @@ html {
 }
 
 /* Keep the glass controls crisp, then use a quieter full-width reading bar. */
+.site-topbar {
+  --nav-ink: hsl(215deg 32% 14%);
+}
+[data-theme='dark'] .site-topbar {
+  --nav-ink: hsl(210deg 25% 96%);
+}
 .site-topbar .main-nav,
 .site-topbar .topbar-brand,
 .site-topbar .header-tools :is(button, a) {
-  color: var(--ink);
+  color: var(--nav-ink);
 }
 .site-topbar .main-nav .icon {
   font-size: 12px;
   color: inherit;
 }
 .site-topbar .main-nav a[aria-current] {
-  color: var(--ink);
+  color: var(--nav-ink);
   font-weight: 700;
 }
 .site-topbar .main-nav a:is(:hover, :focus-visible),
 .site-topbar .header-tools :is(button, a):is(:hover, :focus-visible) {
-  color: var(--ink);
-  background: color-mix(in oklch, var(--ink) 8%, transparent);
+  color: var(--nav-ink);
+  background: color-mix(in oklch, var(--nav-ink) 8%, transparent);
 }
 .site-topbar .main-nav[data-glass-hover] {
   position: relative;
@@ -290,7 +296,7 @@ html {
   box-shadow:
     inset 0 1px 0 #fffffff0,
     inset 0 -1px 0 #ffffff66,
-    0 3px 10px color-mix(in oklch, var(--ink) 8%, transparent);
+    0 3px 10px #18364914;
   transition:
     transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
@@ -322,7 +328,7 @@ html {
   .site-topbar
   .main-nav[data-glass-hover]
   a:is(:hover, :focus-visible) {
-  background: color-mix(in oklch, var(--ink) 8%, transparent);
+  background: color-mix(in oklch, var(--nav-ink) 8%, transparent);
 }
 [data-effects='off'] .site-topbar .main-nav a .icon {
   transform: none;

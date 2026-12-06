@@ -29,7 +29,7 @@ const updateControls = () => {
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute(
       'content',
-      getComputedStyle(root).getPropertyValue('--bg').trim(),
+      dark ? 'hsl(210deg 15% 6%)' : 'hsl(0deg 0% 100%)',
     );
 };
 updateControls();

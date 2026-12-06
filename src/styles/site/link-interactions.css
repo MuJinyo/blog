@@ -141,9 +141,7 @@ a.text-link-back {
     padding-bottom: 35px;
   }
   .scenic-header .canopy {
-    background-size:
-      cover,
-      auto 380px;
+    background-size: auto 380px;
   }
   .home-articles {
     padding-top: 0;

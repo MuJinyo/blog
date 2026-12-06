@@ -117,7 +117,7 @@
   margin-right: 3px;
 }
 .footer-links .footer-rss {
-  color: var(--mist-ink);
+  color: var(--honey-ink);
 }
 .footer-links .footer-guestbook {
   color: var(--rose-ink);
@@ -246,7 +246,11 @@
   }
 }
 
-/* Code block selection follows the Dracula palette. */
+/* Keep selected text distinct on both page themes; code blocks retain Dracula. */
+::selection {
+  background: hsl(202deg 68% 86%);
+  color: hsl(202deg 45% 20%);
+}
 .code-block ::selection,
 .excerpt-code ::selection {
   background: #44475a;
