@@ -1,5 +1,6 @@
 ---
 import '../styles/notes-rimi.css';
+import launcher from '../../static/rimi/launcher-entry.json';
 ---
 
 <aside
@@ -16,8 +17,29 @@ import '../styles/notes-rimi.css';
     aria-expanded="false"
     hidden
   >
-    <img src="/rimi/rimi.webp" width="104" height="104" alt="" />
-    <span>和 Rimi 聊聊</span>
+    <span class="notes-rimi-portrait" data-rimi-animated-portrait>
+      <img
+        class="notes-rimi-portrait-fallback"
+        src="/rimi/rimi.webp"
+        width="160"
+        height="160"
+        alt=""
+      />
+    </span>
+    <span class="notes-rimi-label">
+      和 Rimi 聊聊
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.75"
+      >
+        <path d="M4 12h15m-6-6 6 6-6 6"></path>
+      </svg>
+    </span>
   </button>
   <dialog id="notes-rimi-dialog" aria-label="和 Rimi 对话">
     <div class="notes-rimi-pending">
@@ -41,6 +63,7 @@ import '../styles/notes-rimi.css';
     ></iframe>
   </dialog>
 </aside>
+<script type="module" is:inline src={launcher.script}></script>
 <script>
   import '../lib/notes-rimi.js';
 </script>

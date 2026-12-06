@@ -1,5 +1,13 @@
 import { execFileSync } from 'node:child_process';
-import { cp, mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,11 +41,15 @@ try {
   execFileSync('git', ['apply', patch], { cwd: scratch, stdio: 'inherit' });
 
   const web = join(scratch, 'web');
+  await cp(
+    fileURLToPath(new URL('./notes-rimi/NotesLauncher.tsx', import.meta.url)),
+    join(web, 'src', 'NotesLauncher.tsx'),
+  );
   const dependencies = join(original, 'web', 'node_modules');
   await symlink(dependencies, join(web, 'node_modules'), 'dir');
   execFileSync(
     join(dependencies, '.bin', 'vite'),
-    ['build', '--base=/rimi/', '--outDir', bundle],
+    ['build', '--base=/rimi/', '--outDir', bundle, '--manifest'],
     {
       cwd: web,
       env: {
@@ -52,8 +64,16 @@ try {
   await mkdir(output);
   await cp(bundle, output, {
     recursive: true,
-    filter: (path) => basename(path) !== 'welcome-design-reference.png',
+    filter: (path) =>
+      !['.vite', 'welcome-design-reference.png'].includes(basename(path)),
   });
+  const manifest = JSON.parse(
+    await readFile(join(bundle, '.vite', 'manifest.json'), 'utf8'),
+  );
+  await writeFile(
+    join(output, 'launcher-entry.json'),
+    `${JSON.stringify({ script: `/rimi/${manifest['index.html'].file}` }, null, 2)}\n`,
+  );
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }

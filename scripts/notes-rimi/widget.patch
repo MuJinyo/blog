@@ -45,25 +45,32 @@ index 579763e..475772f 100644
    });
  }
 diff --git a/web/src/main.tsx b/web/src/main.tsx
-index 64b42d7..eb8fec5 100644
 --- a/web/src/main.tsx
 +++ b/web/src/main.tsx
-@@ -1,10 +1,12 @@
+@@ -1,10 +1,18 @@
  import React from "react";
  import { createRoot } from "react-dom/client";
  import { App } from "./App";
 +import { NotesEmbed } from "./NotesEmbed";
++import { mountNotesLauncher } from "./NotesLauncher";
  import "./style.css";
  
-+const isNotesEmbed = import.meta.env.VITE_RIMI_NOTES_EMBED === "1";
-+if (isNotesEmbed) document.documentElement.classList.add("notes-embed-document");
-+
- createRoot(document.getElementById("root")!).render(
+-createRoot(document.getElementById("root")!).render(
 -  <React.StrictMode>
 -    <App />
 -  </React.StrictMode>,
-+  <React.StrictMode>{isNotesEmbed ? <NotesEmbed /> : <App />}</React.StrictMode>,
- );
+-);
++const isNotesEmbed = import.meta.env.VITE_RIMI_NOTES_EMBED === "1";
++const launcher = document.querySelector<HTMLElement>("[data-rimi-animated-portrait]");
++
++if (isNotesEmbed && launcher) {
++  mountNotesLauncher(launcher);
++} else {
++  if (isNotesEmbed) document.documentElement.classList.add("notes-embed-document");
++  createRoot(document.getElementById("root")!).render(
++    <React.StrictMode>{isNotesEmbed ? <NotesEmbed /> : <App />}</React.StrictMode>,
++  );
++}
 diff --git a/web/src/speech/tencentAsr.ts b/web/src/speech/tencentAsr.ts
 index 7745392..3f4eae1 100644
 --- a/web/src/speech/tencentAsr.ts
