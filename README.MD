@@ -1,16 +1,15 @@
-# 梦魇小栈
+# Notes
 
-基于 Astro 的个人博客，沿用原站 57 篇文章、永久链接和 Hitalk 历史评论标识，保留 NexT 风格与伊布等个性元素。
+基于梦魇小栈 Astro 源码的博客副本，沿用原站 57 篇文章、永久链接和 Hitalk 历史评论标识。左下角的 Rimi 在访客点击后加载对话弹窗。
 
-正式站为 https://blog.ihoey.com/，已使用 Astro。
+本仓库对应 [Notes](https://notes.ihoey.com/)。文章规范地址沿用 [梦魇小栈](https://blog.ihoey.com/)。
 
 | 分支 | 用途 |
 | --- | --- |
 | `main` | 当前 Astro 源码，日常开发与内容维护 |
-| `master` | 构建后的静态产物，Vercel 正式部署来源 |
-| `hexo` | 旧 Hexo / NexT 源码归档 |
+| `master` | 静态产物分支 |
 
-日常工作目录为 `/Users/ihoey/personal/project/blog`，开发从 `main` 开始。推送代码后自动验证并构建，成功后更新 `master` 供 Vercel 发布；纯文档（含 CHANGELOG）不触发部署，检查失败不更新产物。详见[部署与回退](docs/deployment.md)。
+在 Notes 的 `main` 修改 Astro 源码，运行 `pnpm validate` 生成 `dist/`，将该目录部署到绑定 `notes.ihoey.com` 的 Vercel 项目。`static/rimi/` 包含 Rimi 的前端构建产物，常规博客构建直接使用这份产物。
 
 ## 开发
 

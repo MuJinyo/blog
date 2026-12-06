@@ -24,6 +24,26 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
+    },
+    {
+      "source": "/rimi/assets/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/rimi/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
     }
+  ],
+  "rewrites": [
+    { "source": "/rimi-api/health", "destination": "https://101.42.7.217/api/health" },
+    { "source": "/rimi-api/conversations", "destination": "https://101.42.7.217/api/conversations" },
+    { "source": "/rimi-api/conversations/:id/stream", "destination": "https://101.42.7.217/api/conversations/:id/stream" },
+    { "source": "/rimi-api/messages/:id/feedback", "destination": "https://101.42.7.217/api/messages/:id/feedback" },
+    { "source": "/rimi-api/speech/tencent-url", "destination": "https://101.42.7.217/api/speech/tencent-url" }
   ]
 }

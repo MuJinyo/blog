@@ -1,0 +1,46 @@
+---
+import '../styles/notes-rimi.css';
+---
+
+<aside
+  class="notes-rimi"
+  aria-label="Rimi 生活助手"
+  data-notes-rimi
+  data-global-companion
+>
+  <button
+    class="notes-rimi-launcher"
+    type="button"
+    aria-haspopup="dialog"
+    aria-controls="notes-rimi-dialog"
+    aria-expanded="false"
+    hidden
+  >
+    <img src="/rimi/rimi.webp" width="104" height="104" alt="" />
+    <span>和 Rimi 聊聊</span>
+  </button>
+  <dialog id="notes-rimi-dialog" aria-label="和 Rimi 对话">
+    <div class="notes-rimi-pending">
+      <button
+        class="notes-rimi-dismiss"
+        type="button"
+        aria-label="关闭对话"
+        autofocus
+      >
+        ×
+      </button>
+      <p role="status">正在打开 Rimi…</p>
+      <a href="/rimi/" target="_blank" rel="noopener" hidden>
+        在新标签页打开 Rimi
+      </a>
+    </div>
+    <iframe
+      title="Rimi 对话"
+      allow="microphone; autoplay; clipboard-write"
+      hidden
+    ></iframe>
+  </dialog>
+</aside>
+<script>
+  import '../lib/notes-rimi.js';
+</script>

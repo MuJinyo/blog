@@ -1,0 +1,167 @@
+.notes-rimi {
+  --rimi-left: max(12px, env(safe-area-inset-left));
+  --rimi-bottom: max(16px, env(safe-area-inset-bottom));
+  --rimi-height: calc(
+    100dvh - var(--rimi-bottom) - max(12px, env(safe-area-inset-top))
+  );
+  --rimi-width: min(
+    26rem,
+    calc(var(--rimi-height) * 9 / 16),
+    calc(100vw - var(--rimi-left) - max(12px, env(safe-area-inset-right)))
+  );
+  color: #212039;
+  font-family:
+    system-ui,
+    -apple-system,
+    'PingFang SC',
+    sans-serif;
+}
+
+.notes-rimi [hidden] {
+  display: none;
+}
+
+.notes-rimi-launcher {
+  position: fixed;
+  z-index: 2;
+  inset: auto auto var(--rimi-bottom) var(--rimi-left);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.notes-rimi-launcher img {
+  display: block;
+  width: clamp(76px, 10vw, 104px);
+  height: auto;
+  margin: 0;
+}
+
+.notes-rimi-launcher[aria-expanded='true'] {
+  visibility: hidden;
+}
+
+.notes-rimi-launcher span {
+  padding: 4px 10px;
+  border: 1px solid #ded8f4;
+  border-radius: 999px;
+  background: #f8f6ff;
+  color: #40356d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.notes-rimi button:focus-visible {
+  outline: 2px solid #6c55e0;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .notes-rimi-launcher:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.notes-rimi dialog {
+  position: fixed;
+  inset: auto auto var(--rimi-bottom) var(--rimi-left);
+  width: var(--rimi-width);
+  height: calc(var(--rimi-width) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 34px;
+  background: #f5f4fc;
+  color: inherit;
+  box-shadow:
+    0 19px 50px #2d1f682b,
+    0 4px 14px #2d1f681a;
+  transform-origin: bottom left;
+}
+
+.notes-rimi dialog[open] {
+  display: grid;
+  animation: notes-rimi-open 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.notes-rimi dialog[data-closing] {
+  pointer-events: none;
+  animation: notes-rimi-close 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.notes-rimi dialog::backdrop {
+  background: #31275712;
+}
+
+.notes-rimi iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.notes-rimi-pending {
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+.notes-rimi-pending p {
+  margin: 0;
+}
+
+.notes-rimi-dismiss {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ece7fb;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@keyframes notes-rimi-open {
+  from {
+    transform: translateY(7px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes notes-rimi-close {
+  from {
+    transform: var(--exit-transform);
+    opacity: var(--exit-opacity);
+  }
+  to {
+    transform: translateY(7px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-rimi-launcher {
+    transition: none;
+  }
+  .notes-rimi dialog[open] {
+    animation: none;
+  }
+}

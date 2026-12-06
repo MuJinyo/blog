@@ -62,6 +62,7 @@ const generated = new Map();
 let pages = 0,
   checked = 0;
 for (const path of htmlFiles(dist)) {
+  if (path === join(dist, 'rimi', 'index.html')) continue;
   const html = readFileSync(path, 'utf8');
   // Search-engine ownership verification is a plain-text .html file, not a page.
   if (!html.includes('<html')) continue;

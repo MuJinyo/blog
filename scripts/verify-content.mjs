@@ -79,13 +79,16 @@ async function walk(dir) {
   ).flat();
 }
 const files = (await walk(dist)).filter(
-  (f) => f.endsWith('.html') && !f.endsWith('/baidu_verify_HR5eYsvhwq.html'),
+  (f) =>
+    f.endsWith('.html') &&
+    f !== join(dist, 'rimi', 'index.html') &&
+    !f.endsWith('/baidu_verify_HR5eYsvhwq.html'),
 );
 for (const file of files) {
   const html = await readFile(file, 'utf-8');
   const pagePath = '/' + file.slice(dist.length + 1);
   if ((html.match(/data-global-companion(?:[\s=>])/g) || []).length !== 1)
-    errors.push(`Expected exactly one global Eevee: ${pagePath}`);
+    errors.push(`Expected exactly one global companion: ${pagePath}`);
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const href = decode(match[1]);
     if (/^(mailto:|tel:|javascript:|data:)/.test(href)) continue;
@@ -140,7 +143,11 @@ const dragDemo = baseline.posts.find(
   (p) => p.id === 'use-javascript-to-achieve-simple-drag-and-drop',
 );
 const demoHTML = await htmlFor(dragDemo.path);
-if (demoHTML.includes('<iframe') || !demoHTML.includes('legacy-embed'))
+const demoProse =
+  demoHTML.match(
+    /<div class="prose">([\s\S]*?)<aside class="article-discussion"/,
+  )?.[1] ?? '';
+if (demoProse.includes('<iframe') || !demoProse.includes('legacy-embed'))
   errors.push('Unavailable demo must have a readable fallback');
 const manifest = JSON.parse(
   await readFile(join(root, 'static/lib/hitalk/3.0.0/manifest.json'), 'utf-8'),

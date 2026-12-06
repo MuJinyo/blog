@@ -13,7 +13,7 @@ import '../styles/reading-marks.css';
 import '../styles/article-headings.css';
 import { legacyPublic } from '../data/legacy-public';
 import ImageViewer from '../components/ImageViewer.astro';
-import Companion from '../components/Companion.astro';
+import NotesRimi from '../components/NotesRimi.astro';
 interface Props {
   title?: string;
   seoTitle?: string;
@@ -160,7 +160,7 @@ const structuredData = pageStructuredData({
       <slot />
     </main>
     <AuthorSidebar path={canonical} />
-    <Companion title={title} />
+    <NotesRimi />
     <ImageViewer />
     <SiteFooter />
     <script>

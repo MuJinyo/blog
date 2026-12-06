@@ -41,6 +41,7 @@ const entries = [...feed.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(
 let pages = 0;
 let articles = 0;
 for (const path of (await files()).filter((path) => path.endsWith('.html'))) {
+  if (path === 'rimi/index.html') continue;
   const html = await read(path);
   // Ownership verification files are plain text, not site pages.
   if (!/<html(?:\s|>)/i.test(html)) continue;

@@ -11,6 +11,7 @@
     "dev": "astro dev --host 127.0.0.1 --force",
     "start": "astro dev --host 127.0.0.1 --force",
     "build": "astro sync --force && astro build && node scripts/optimize-fonts.mjs",
+    "build:rimi-widget": "node scripts/build-notes-rimi-widget.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
