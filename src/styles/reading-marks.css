@@ -2,7 +2,6 @@
    wrappers, absolute overlays, or changes to the original Markdown content. */
 :root {
   --quote-surface: oklch(0.974 0.015 65);
-  --quote-accent: oklch(0.64 0.145 48);
   --pen-emphasis: url('/design/marks/brush-emphasis.svg');
   --pen-gold: url('/design/marks/brush-gold.svg');
   --pen-wave: url('/design/marks/wave-rose.svg');
@@ -10,7 +9,6 @@
 }
 :root[data-theme='dark'] {
   --quote-surface: oklch(0.205 0.018 55);
-  --quote-accent: oklch(0.78 0.12 55);
   --pen-emphasis: url('/design/marks/brush-emphasis-dark.svg');
   --pen-gold: url('/design/marks/brush-gold-dark.svg');
   --pen-wave: url('/design/marks/wave-rose-dark.svg');
@@ -38,7 +36,7 @@
   left: 21px;
   width: 22px;
   height: 22px;
-  background: var(--quote-accent);
+  background: var(--accent);
   -webkit-mask: url('/design/marks/quote.svg') center / contain no-repeat;
   mask: url('/design/marks/quote.svg') center / contain no-repeat;
   pointer-events: none;
@@ -134,7 +132,7 @@ blockquote.blockquote-center::before {
   width: 26px;
   height: 26px;
   margin: 0 auto 14px;
-  background: var(--rose-ink);
+  background: var(--accent);
   -webkit-mask: url('/design/marks/quote.svg') center / contain no-repeat;
   mask: url('/design/marks/quote.svg') center / contain no-repeat;
   pointer-events: none;
@@ -145,7 +143,7 @@ blockquote.blockquote-center::after {
   width: 88px;
   height: 15px;
   margin: 18px auto 0;
-  background: var(--honey-ink);
+  background: var(--inline-ink);
   -webkit-mask: url('/design/marks/signoff.svg') center / contain no-repeat;
   mask: url('/design/marks/signoff.svg') center / contain no-repeat;
   pointer-events: none;
